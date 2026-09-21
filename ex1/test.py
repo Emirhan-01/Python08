@@ -26,7 +26,7 @@ except ImportError:
     requests = None
 
 
-REQUIRED_PACKAGES: list[str] = ["pandas", "numpy", "requests", "matplotlib"]
+PACKAGES: list[str] = ["pandas", "numpy", "requests", "matplotlib"]
 
 LABELS: dict[str, str] = {
     "pandas": "Data manipulation ready",
@@ -84,17 +84,10 @@ def visualize_data(df: "pd.DataFrame", output_path: str = "matrix_analysis.png")
     plt.close(fig)
 
 
-def compare_pip_poetry() -> None:
-    """pip ve Poetry arasindaki bagimlilik yonetimi farkini ozetler."""
-    print("\nDependency management comparison:")
-    print("  pip    -> requirements.txt, manual venv, no lock file by default")
-    print("  Poetry -> pyproject.toml, auto venv + poetry.lock for reproducibility")
-
-
 def main() -> None:
     print("LOADING STATUS: Loading programs...\n")
     print("Checking dependencies:")
-    all_ok = print_dependency_status(REQUIRED_PACKAGES)
+    all_ok = print_dependency_status(PACKAGES)
 
     if not all_ok:
         print("\nSome dependencies are missing.")
@@ -114,7 +107,10 @@ def main() -> None:
     print("\nAnalysis complete!")
     print("Results saved to: matrix_analysis.png")
 
-    compare_pip_poetry()
+    print("\nDependency management comparison:")
+    print("  pip    -> requirements.txt, manual venv, no lock file by default")
+    print("  Poetry -> pyproject.toml, auto venv + poetry.lock for reproducibility")
+
 
 
 if __name__ == "__main__":

@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 from dotenv import load_dotenv
 import os
 
@@ -26,13 +24,17 @@ def check_required_config() -> list[str]:
 def print_config_status(missing: list[str]) -> None:
     print("Configuration loaded:")
     print(f"Mode: {MATRIX_MODE}")
-    print("Database:", "Connected to local instance" if "DATABASE_URL" not in missing
-          else "MISSING - not configured")
-    print("API Access:", "Authenticated" if "API_KEY" not in missing
-          else "MISSING - not configured")
+    db_ok = "DATABASE_URL" not in missing
+    api_ok = "API_KEY" not in missing
+    missing_msg = "MISSING - not configured"
+    print("Database:",
+          "Connected to local instance" if db_ok else missing_msg)
+    print("API Access:",
+          "Authenticated" if api_ok else missing_msg)
     print(f"Log Level: {LOG_LEVEL}")
-    print("Zion Network:", "Online" if "ZION_ENDPOINT" not in missing
-          else "MISSING - not configured")
+    zion_ok = "ZION_ENDPOINT" not in missing
+    print("Zion Network:",
+          "Online" if zion_ok else missing_msg)
 
 
 def print_security_check(missing: list[str]) -> None:
@@ -44,7 +46,8 @@ def print_security_check(missing: list[str]) -> None:
     if MATRIX_MODE == "production":
         print("[OK] Running in PRODUCTION mode - strict security enforced")
     else:
-        print("[OK] Running in DEVELOPMENT mode - production overrides available")
+        print("[OK] Running in DEVELOPMENT mode - "
+              "production overrides available")
 
 
 def main() -> None:
